@@ -8,8 +8,7 @@ Personal site built with Preact, Vite, TypeScript, and pnpm.
 - **[Vite](https://vitejs.dev/)** — build tool and dev server
 - **[wouter-preact](https://github.com/molefrog/wouter)** — client-side routing
 - **[TypeScript](https://www.typescriptlang.org/)** — type safety
-- **[Oxlint](https://oxc.rs/docs/guide/usage/linter.html)** — linting
-- **[Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)** — formatting
+- **[Biome](https://biomejs.dev/)** — linting and formatting
 - **CSS Modules** — scoped component styles
 
 ## Getting started
@@ -26,9 +25,9 @@ pnpm dev
 | `pnpm dev` | Start development server |
 | `pnpm build` | Type-check and build for production |
 | `pnpm preview` | Preview the production build locally |
-| `pnpm lint` | Run Oxlint |
-| `pnpm lint:fix` | Run Oxlint and auto-fix |
-| `pnpm format` | Format all files with Oxfmt |
+| `pnpm lint` | Run Biome checks |
+| `pnpm lint:fix` | Run Biome checks and auto-fix |
+| `pnpm format` | Format all files with Biome |
 | `pnpm format:check` | Check formatting without writing |
 
 ## Project structure

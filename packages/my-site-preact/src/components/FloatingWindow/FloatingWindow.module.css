@@ -1,13 +1,14 @@
 .window {
+  --grab-border-width: 2px;
+
   position: fixed;
   top: 0;
   left: 0;
   z-index: 1000;
   min-width: 280px;
-  max-width: min(480px, 92vw);
+  max-width: 92vw;
   background: var(--card-bg);
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
   box-shadow: 0 16px 48px var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -18,12 +19,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  gap: 8px;
   border-bottom: 1px solid var(--line);
   cursor: grab;
   user-select: none;
-  border-radius: 1.25rem 1.25rem 0 0;
+  border-radius: 20px 20px 0 0;
   background: color-mix(in srgb, var(--card-bg) 88%, var(--mix-white) 12%);
+  padding: 4px 10px;
 }
 
 .header:active {
@@ -31,10 +33,11 @@
 }
 
 .title {
-  font-size: 0.85rem;
+  font-size: 13.6px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-soft);
+  padding: 4px 10px;
 }
 
 .closeBtn {
@@ -42,12 +45,15 @@
   border: none;
   background: none;
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.85rem;
+  padding: 4px 8px;
+  font-size: 13.6px;
   color: var(--text-soft);
-  border-radius: 999px;
+  border-radius: 4px;
   line-height: 1;
-  transition: background 120ms ease, color 120ms ease;
+  height: 30px;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
 }
 
 .closeBtn:hover {
@@ -56,8 +62,55 @@
 }
 
 .body {
-  padding: 1.25rem 1.5rem;
+  padding: 20px 24px;
   color: var(--text-soft);
   line-height: 1.55;
-  border-radius: 0 0 1.25rem 1.25rem;
+  border-radius: 0 0 20px 20px;
+}
+
+.dragLeft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--grab-border-width);
+  height: 100%;
+  background: red;
+  cursor: grab;
+}
+
+.dragTop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--grab-border-width);
+  background: red;
+  cursor: grab;
+}
+
+.dragRight {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--grab-border-width);
+  height: 100%;
+  background: red;
+  cursor: grab;
+}
+
+.dragBottom {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--grab-border-width);
+  background: red;
+  cursor: grab;
+}
+
+.dragTop:active,
+.dragBottom:active,
+.dragLeft:active,
+.dragRight:active {
+  cursor: grabbing;
 }

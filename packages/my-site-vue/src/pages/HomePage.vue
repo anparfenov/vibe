@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useTranslations } from '../i18n/i18n'
+import { useTranslations } from "../i18n/i18n";
 
-const t = useTranslations()
+const t = useTranslations();
 </script>
 
 <template>

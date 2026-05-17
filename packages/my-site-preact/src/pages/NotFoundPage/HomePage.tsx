@@ -1,8 +1,8 @@
-import { useTranslations } from "../../i18n/i18n"
-import styles from "./HomePage.module.css"
+import { useTranslations } from "../../i18n/i18n";
+import styles from "./HomePage.module.css";
 
 export function HomePage() {
-  const t = useTranslations()
+  const t = useTranslations();
 
   return (
     <section class={styles.stack}>
@@ -21,5 +21,5 @@ export function HomePage() {
         </ul>
       </article>
     </section>
-  )
+  );
 }

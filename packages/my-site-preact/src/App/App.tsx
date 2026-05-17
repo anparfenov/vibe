@@ -1,23 +1,28 @@
-import { useState } from "preact/hooks"
-import { Link, Route, Switch } from "wouter-preact"
-import { FloatingWindow } from "../components/FloatingWindow/FloatingWindow"
-import { useTranslations } from "../i18n/i18n"
-import { CvPage } from "../pages/CvPage/CvPage"
-import { HomePage } from "../pages/HomePage/HomePage"
-import { NotFoundPage } from "../pages/NotFoundPage/NotFoundPage"
-import { ProjectsPage } from "../pages/ProjectsPage/ProjectsPage"
-import styles from "./App.module.css"
+import { useState } from "preact/hooks";
+import { Link, Route, Switch } from "wouter-preact";
+import { FloatingWindow } from "../components/FloatingWindow/FloatingWindow";
+import { useTranslations } from "../i18n/i18n";
+import { CvPage } from "../pages/CvPage/CvPage";
+import { HomePage } from "../pages/HomePage/HomePage";
+import { NotFoundPage } from "../pages/NotFoundPage/NotFoundPage";
+import { ProjectsPage } from "../pages/ProjectsPage/ProjectsPage";
+import styles from "./App.module.css";
 
 export function App() {
-  const t = useTranslations()
-  const [windowOpen, setWindowOpen] = useState(false)
+  const t = useTranslations();
+  const [windowOpen, setWindowOpen] = useState(false);
 
   return (
     <div class={styles.siteShell}>
       <header class={styles.siteHeader}>
         <div class={styles.headerTop}>
           <p class={styles.eyebrow}>{t.app.eyebrow}</p>
-          <button class={styles.windowBtn} onClick={() => setWindowOpen(true)} aria-label="Open info window">
+          <button
+            type="button"
+            class={styles.windowBtn}
+            onClick={() => setWindowOpen(true)}
+            aria-label="Open info window"
+          >
             ↗
           </button>
         </div>
@@ -50,10 +55,13 @@ export function App() {
       </footer>
 
       {windowOpen && (
-        <FloatingWindow title={t.app.eyebrow} onClose={() => setWindowOpen(false)}>
+        <FloatingWindow
+          title={t.app.eyebrow}
+          onClose={() => setWindowOpen(false)}
+        >
           <p>{t.app.footer}</p>
         </FloatingWindow>
       )}
     </div>
-  )
+  );
 }

@@ -69,8 +69,7 @@ Run from the workspace root:
 ### Common
 - **[Vite](https://vitejs.dev/)** — Build tool and dev server
 - **[TypeScript](https://www.typescriptlang.org/)** — Type safety
-- **[Oxlint](https://oxc.rs/)** — Fast linting
-- **[Oxfmt](https://oxc.rs/)** — Fast formatting
+- **[Biome](https://biomejs.dev/)** — Fast linting and formatting
 - **CSS Modules** — Scoped component styles
 
 ### Preact Version
