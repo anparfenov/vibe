@@ -1,21 +1,13 @@
 <script setup lang="ts">
-import { useTranslations } from "../i18n/i18n";
+import styles from "../../../shared/styles/page.module.css";
+import { usePage } from "../i18n/i18n";
 
-const t = useTranslations();
+const page = usePage("notFoundPage");
 </script>
 
 <template>
-  <section :class="$style.panel">
-    <h1>{{ t.notFoundPage.heading }}</h1>
-    <p>{{ t.notFoundPage.body }}</p>
+  <section :class="styles.panel">
+    <h1>{{ page.heading }}</h1>
+    <p>{{ page.body }}</p>
   </section>
 </template>
-
-<style module>
-.panel {
-  padding: 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface-overlay);
-}
-</style>

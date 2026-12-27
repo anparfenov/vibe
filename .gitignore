@@ -8,6 +8,10 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.vite
+.pnpm-store
+playwright-report
+test-results
 dist
 dist-ssr
 *.local
@@ -42,3 +46,6 @@ dist-ssr
 *.wav
 *.ogg
 *.flac
+
+!packages/shared/public/favicon.svg
+!packages/shared/public/icons/*.png

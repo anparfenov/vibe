@@ -1,56 +1,54 @@
 <script setup lang="ts">
-import { useTranslations } from "../i18n/i18n";
+import styles from "../../../shared/styles/cv.module.css";
+import { usePage } from "../i18n/i18n";
 
-const t = useTranslations();
+const cv = usePage("cvPage");
+
+function printCv() {
+  window.print();
+}
 </script>
 
 <template>
-  <section :class="$style.stack">
-    <article :class="$style.panel">
-      <p>{{ t.cvPage.intro }}</p>
-    </article>
-    <article :class="$style.panel">
-      <h2>{{ t.cvPage.highlightsHeading }}</h2>
-      <ul>
-        <li v-for="item in t.cvPage.highlights" :key="item">{{ item }}</li>
-      </ul>
-    </article>
-    <article :class="$style.panel">
-      <h2>{{ t.cvPage.skillsHeading }}</h2>
-      <ul :class="$style.pillList">
-        <li v-for="skill in t.cvPage.skills" :key="skill" :class="$style.listElement">{{ skill }}</li>
-      </ul>
-    </article>
-  </section>
+  <article :class="styles.cv">
+    <header :class="styles.profile">
+      <p :class="styles.role">{{ cv.role }}</p>
+      <button :class="styles.print" type="button" @click="printCv">
+        {{ cv.print }}
+      </button>
+      <h1>{{ cv.name }}</h1>
+      <p :class="styles.summary">{{ cv.intro }}</p>
+    </header>
+    <div :class="styles.columns">
+      <section>
+        <h2>{{ cv.experienceHeading }}</h2>
+        <ol :class="styles.timeline">
+          <li v-for="job in cv.jobs" :key="job.company">
+            <div :class="styles.job">
+              <h3>{{ job.company }}</h3>
+              <span :class="styles.period">{{ job.period }}</span>
+            </div>
+            <p>{{ job.description }}</p>
+          </li>
+        </ol>
+      </section>
+      <div :class="styles.sidebar">
+        <section>
+          <h2>{{ cv.skillsHeading }}</h2>
+          <dl>
+            <div v-for="skill in cv.skills" :key="skill.heading">
+              <dt>{{ skill.heading }}</dt>
+              <dd>{{ skill.details }}</dd>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h2>{{ cv.educationHeading }}</h2>
+          <h3>{{ cv.education.program }}</h3>
+          <p>{{ cv.education.school }}</p>
+          <span :class="styles.period">{{ cv.education.period }}</span>
+        </section>
+      </div>
+    </div>
+  </article>
 </template>
-
-<style module>
-.panel {
-  padding: 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface-overlay);
-}
-
-.stack {
-  display: grid;
-  gap: 1rem;
-}
-
-.pillList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.listElement {
-  background: var(--pill-bg);
-  color: var(--text-pill);
-  border-radius: 999px;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.9rem;
-}
-</style>

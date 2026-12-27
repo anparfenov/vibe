@@ -1,98 +1,51 @@
 # My Site
 
-A personal site built with modern web technologies, available in two framework implementations: **Preact** and **Vue 3**.
+Two implementations of Andrey Parfenov’s personal site share English and Russian content, CSS Modules, and PWA assets. Both include Home, CV, and a 404 page. The Preact app also has a movable info window.
 
-## Overview
+## Getting started
 
-This is a monorepo workspace containing multiple implementations of the same personal website. Choose the implementation that best suits your needs:
+Use Node.js 24 LTS and pnpm 10.13.1. See `package.json` for the supported Node.js versions.
 
-- **[Preact Version](packages/my-site-preact/)** — Lightweight, fast, and Preact-based
-- **[Vue Version](packages/my-site-vue/)** — Full-featured Vue 3 implementation
-
-## Workspace Structure
-
-```
-my-site/
-├── packages/
-│   ├── my-site-preact/    # Preact + Vite implementation
-│   ├── my-site-vue/       # Vue 3 + Vite implementation
-│   └── shared/            # Shared locales and styles
-├── pnpm-workspace.yaml    # Workspace configuration
-└── pnpm-lock.yaml         # Lockfile
-```
-
-## Getting Started
-
-### Prerequisites
-
-- **Node.js** 18+ (recommended: 20 LTS)
-- **pnpm** 8+ ([install pnpm](https://pnpm.io/installation))
-
-### Installation
-
-```bash
-# Install dependencies for all packages
-pnpm install
-```
-
-### Development
-
-```bash
-# Start dev servers for all packages
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Or run a specific package:
+Open the local URL printed for each app. To run a single app, use `pnpm dev:preact` or `pnpm dev:vue`.
 
-```bash
-cd packages/my-site-preact
-pnpm dev
-```
+## Workspace commands
 
-## Available Scripts
-
-Run from the workspace root:
-
-| Command | Description |
-|---|---|
-| `pnpm install` | Install dependencies |
-| `pnpm dev` | Start dev servers for all packages |
-| `pnpm build` | Build all packages for production |
-| `pnpm preview` | Preview production builds |
-| `pnpm lint` | Run linting across all packages |
-| `pnpm lint:fix` | Run linting and auto-fix |
-| `pnpm format` | Format all files |
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start both Vite dev servers |
+| `pnpm build` | Type-check and build both apps into their respective `dist` directories |
+| `pnpm build:preact` or `pnpm build:vue` | Build one app |
+| `pnpm preview` | Serve both production builds locally |
+| `pnpm lint` | Check lint rules, import order, and formatting across the workspace |
+| `pnpm lint:fix` | Apply safe Biome fixes |
+| `pnpm format` | Format the workspace |
 | `pnpm format:check` | Check formatting without writing |
+| `pnpm typecheck` | Type-check both apps and browser tests |
+| `pnpm test` | Run Vitest unit tests |
+| `pnpm test:e2e` | Test both production builds with Playwright |
 
-## Technology Stack
+## Browser tests
 
-### Common
-- **[Vite](https://vitejs.dev/)** — Build tool and dev server
-- **[TypeScript](https://www.typescriptlang.org/)** — Type safety
-- **[Biome](https://biomejs.dev/)** — Fast linting and formatting
-- **CSS Modules** — Scoped component styles
+```sh
+pnpm exec playwright install chromium
+pnpm build
+pnpm test:e2e
+```
 
-### Preact Version
-- **[Preact](https://preactjs.com/)** — Lightweight UI library
-- **[wouter-preact](https://github.com/molefrog/wouter)** — Client-side routing
+Playwright starts its own preview servers on ports 4173 and 4174. Stop any existing previews on those ports first. To use an installed Google Chrome instead of downloading Chromium, run `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e` on macOS or Linux.
 
-### Vue Version
-- **[Vue 3](https://vuejs.org/)** — Progressive UI framework
-- **[Vue Router](https://router.vuejs.org/)** — Official routing
+## Project structure
 
-## Shared Resources
+- [Preact](packages/my-site-preact/) uses wouter-preact and Preact hooks.
+- [Vue](packages/my-site-vue/) uses Vue 3 and Vue Router.
+- [Shared resources](packages/shared/) include the locale factory, styles, Vite PWA configuration, and public icons. Add shared static assets to `packages/shared/public`.
 
-The `packages/shared/` directory contains:
-- **locales/** — Shared translation files for all implementations
-- **styles/** — Shared CSS variables and global styles
-
-## Project Pages
-
-Both implementations include the following pages:
-- **Home** — Landing page
-- **CV** — Curriculum Vitae / Resume
-- **Projects** — Portfolio of projects
-- **Not Found** — 404 page
+Deploy one app’s `dist` directory at the origin root. Configure the host to serve `index.html` for client-side routes on direct visits. Production builds register an auto-updating service worker on HTTPS or localhost. Set `VITE_ENABLE_SW=false` at build time to skip registration.
 
 ## License
 

@@ -1,24 +1,15 @@
-type LocaleConfig = {
-  footerFramework: string;
-  skillsFramework: string;
-  stackFramework: string;
-};
-
-type LocaleProject = {
-  name: string;
-  summary: string;
-  stack: string[];
-};
+import { cvPage } from "./cv.en";
 
 export type Locale = {
   app: {
     eyebrow: string;
+    language: string;
     footer: string;
   };
   nav: {
+    label: string;
     home: string;
     cv: string;
-    projects: string;
   };
   homePage: {
     title: string;
@@ -27,20 +18,7 @@ export type Locale = {
     findHereHeading: string;
     findHereItems: string[];
   };
-  cvPage: {
-    title: string;
-    intro: string;
-    highlightsHeading: string;
-    highlights: string[];
-    skillsHeading: string;
-    skills: string[];
-  };
-  projectsPage: {
-    title: string;
-    heading: string;
-    intro: string;
-    projects: LocaleProject[];
-  };
+  cvPage: typeof cvPage;
   notFoundPage: {
     title: string;
     heading: string;
@@ -48,16 +26,17 @@ export type Locale = {
   };
 };
 
-export function createLocale(config: LocaleConfig): Locale {
+export function createLocale(footerFramework: string): Locale {
   return {
     app: {
       eyebrow: "Personal Site",
-      footer: `Built with ${config.footerFramework}, Vite, pnpm, and Biome.`,
+      language: "Language",
+      footer: `Built with ${footerFramework}, Vite, pnpm, and Biome.`,
     },
     nav: {
+      label: "Primary",
       home: "Home",
       cv: "CV",
-      projects: "My Projects",
     },
     homePage: {
       title: "Andrey Parfenov",
@@ -68,55 +47,10 @@ export function createLocale(config: LocaleConfig): Locale {
       findHereItems: [
         "Career highlights",
         "Technical strengths",
-        "Selected projects",
         "Contact direction",
       ],
     },
-    cvPage: {
-      title: "CV · Andrey Parfenov",
-      intro:
-        "Engineer focused on shipping reliable experiences with clean UX and maintainable code.",
-      highlightsHeading: "Core highlights",
-      highlights: [
-        "Product engineering across frontend and backend",
-        "Performance-first architecture and tooling",
-        "Clear communication with cross-functional teams",
-      ],
-      skillsHeading: "Skills",
-      skills: [
-        "TypeScript",
-        config.skillsFramework,
-        "Node.js",
-        "PostgreSQL",
-        "CI/CD",
-      ],
-    },
-    projectsPage: {
-      title: "Projects · Andrey Parfenov",
-      heading: "My Projects",
-      intro:
-        "A shortlist of projects that demonstrate scope, impact, and craft.",
-      projects: [
-        {
-          name: "Realtime Analytics Dashboard",
-          summary:
-            "A responsive dashboard for monitoring product events and conversion funnels in near real time.",
-          stack: ["TypeScript", config.stackFramework, "WebSocket"],
-        },
-        {
-          name: "Developer Workflow CLI",
-          summary:
-            "A command line tool that standardized project bootstrap, quality checks, and release automation.",
-          stack: ["Node.js", "TypeScript", "GitHub Actions"],
-        },
-        {
-          name: "Knowledge Base Search",
-          summary:
-            "An internal semantic search tool to make technical documentation easier to discover and maintain.",
-          stack: ["PostgreSQL", "API Design", "UX Writing"],
-        },
-      ],
-    },
+    cvPage,
     notFoundPage: {
       title: "Not Found · Andrey Parfenov",
       heading: "Page not found",

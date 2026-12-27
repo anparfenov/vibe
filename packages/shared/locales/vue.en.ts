@@ -1,9 +1,5 @@
-import { createLocale } from './common.en'
+import { createLocale } from "./common.en";
 
-export const vueEn = createLocale({
-    footerFramework: 'Vue 3',
-    skillsFramework: 'Vue',
-    stackFramework: 'Vue',
-})
+export const vueEn = createLocale("Vue 3");
 
-export type VueTranslations = typeof vueEn
+export type VueTranslations = typeof vueEn;

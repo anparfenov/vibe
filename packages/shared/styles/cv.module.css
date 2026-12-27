@@ -1,0 +1,216 @@
+.cv {
+  padding: 0.5rem clamp(0rem, 3vw - 1rem, 1.5rem) 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.cv p,
+.cv dl,
+.cv dd,
+.cv h3 {
+  margin: 0;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.role {
+  color: var(--highlight);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.print {
+  padding: 0.45rem 1rem;
+  background: transparent;
+  color: var(--highlight);
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.print:hover,
+.print:focus-visible {
+  background: var(--highlight);
+  color: var(--card-bg);
+}
+
+.profile h1,
+.summary {
+  grid-column: 1 / -1;
+}
+
+.profile h1 {
+  margin-top: 0.5rem;
+}
+
+.summary {
+  max-width: 68ch;
+  font-size: 1.06rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(13rem, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 2rem;
+}
+
+.cv h2 {
+  color: var(--text-strong);
+  margin-bottom: 1.25rem;
+}
+
+.cv h3,
+.cv dt {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.45;
+}
+
+.timeline {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 1.65rem 1.4rem;
+}
+
+.timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem auto -0.75rem 0.3rem;
+  border-left: 1px solid var(--line);
+}
+
+.timeline li::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--highlight);
+  background: var(--card-bg);
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.job {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.job h3 {
+  font-size: 1.15rem;
+}
+
+.period {
+  color: var(--highlight);
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar {
+  padding-left: clamp(1.25rem, 3vw, 2rem);
+  border-left: 1px solid var(--line);
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.sidebar dl > div + div {
+  margin-top: 1rem;
+}
+
+.sidebar section {
+  break-inside: avoid;
+}
+
+.sidebar section + section {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar p {
+  margin: 0.3rem 0;
+}
+
+@media screen and (max-width: 760px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 1.5rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .role {
+    font-size: 0.75rem;
+  }
+}
+
+@media print {
+  .print {
+    display: none;
+  }
+  .cv {
+    padding: 0;
+    font-size: 10pt;
+  }
+  .profile {
+    padding-bottom: 0.8rem;
+  }
+  .profile h1 {
+    font-size: 24pt;
+  }
+  .summary {
+    font-size: 10.5pt;
+  }
+  .columns {
+    margin-top: 1rem;
+    gap: 1.5rem;
+  }
+  .cv h2 {
+    font-size: 16pt;
+    margin-bottom: 0.8rem;
+  }
+  .cv h3,
+  .cv dt {
+    font-size: 11pt;
+  }
+  .period {
+    font-size: 9pt;
+  }
+  .timeline li {
+    padding-bottom: 0.8rem;
+    break-inside: avoid;
+  }
+  .sidebar {
+    padding-left: 1rem;
+  }
+}

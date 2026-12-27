@@ -23,6 +23,6 @@
     "src/**/*.d.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
-    "../shared/**/*.ts"
+    "../shared/locales/**/*.ts"
   ]
 }

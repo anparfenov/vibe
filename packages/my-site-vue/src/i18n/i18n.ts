@@ -1,18 +1,42 @@
-import { inject } from "vue";
+import { computed, type InjectionKey, inject, ref, watchEffect } from "vue";
 import {
-  vueEn as en,
-  type VueTranslations as Translations,
-} from "../../../shared/locales/vue.en";
+  initialLanguage,
+  type Language,
+  saveLanguage,
+} from "../../../shared/locales/language";
+import { type VueTranslations, vueEn } from "../../../shared/locales/vue.en";
+import { vueRu } from "../../../shared/locales/vue.ru";
 
-export const translationsKey = Symbol("translations");
-export const defaultTranslations = en;
+const locales = { en: vueEn, ru: vueRu };
 
-export function useTranslations(): Translations {
-  const translations = inject<Translations>(translationsKey);
+export function createI18n() {
+  const language = ref(initialLanguage());
+  const t = computed(() => locales[language.value]);
 
-  if (!translations) {
-    throw new Error("Translations are not provided");
+  function setLanguage(next: Language) {
+    language.value = next;
+    saveLanguage(next);
   }
 
-  return translations;
+  return { language, setLanguage, t };
+}
+
+export const translationsKey: InjectionKey<ReturnType<typeof createI18n>> =
+  Symbol("translations");
+
+export function useI18n() {
+  const context = inject(translationsKey);
+  if (!context) throw new Error("Translations are not provided");
+  return context;
+}
+
+export function usePage<
+  K extends Extract<keyof VueTranslations, `${string}Page`>,
+>(key: K) {
+  const { t } = useI18n();
+  const page = computed(() => t.value[key]);
+  watchEffect(() => {
+    document.title = page.value.title;
+  });
+  return page;
 }

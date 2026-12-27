@@ -1,40 +1,56 @@
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import { Link, Route, Switch } from "wouter-preact";
+import { languages } from "../../../shared/locales/language";
+import styles from "../../../shared/styles/layout.module.css";
 import { FloatingWindow } from "../components/FloatingWindow/FloatingWindow";
-import { useTranslations } from "../i18n/i18n";
+import { useI18n } from "../i18n/i18n";
 import { CvPage } from "../pages/CvPage/CvPage";
 import { HomePage } from "../pages/HomePage/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage/NotFoundPage";
-import { ProjectsPage } from "../pages/ProjectsPage/ProjectsPage";
-import styles from "./App.module.css";
+import controls from "./App.module.css";
 
 export function App() {
-  const t = useTranslations();
+  const { t, language, setLanguage } = useI18n();
   const [windowOpen, setWindowOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
 
   return (
     <div class={styles.siteShell}>
       <header class={styles.siteHeader}>
         <div class={styles.headerTop}>
           <p class={styles.eyebrow}>{t.app.eyebrow}</p>
+          <fieldset class={styles.languages} aria-label={t.app.language}>
+            {languages.map(({ code, label, name }) => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                aria-label={name}
+                aria-pressed={language === code}
+                onClick={() => setLanguage(code)}
+              >
+                {label}
+              </button>
+            ))}
+          </fieldset>
           <button
             type="button"
-            class={styles.windowBtn}
+            class={controls.windowBtn}
             onClick={() => setWindowOpen(true)}
-            aria-label="Open info window"
+            ref={opener}
+            aria-label={t.infoWindow.open}
+            aria-haspopup="dialog"
+            aria-expanded={windowOpen}
           >
             ↗
           </button>
         </div>
-        <nav class={styles.siteNav} aria-label="Primary">
+        <nav class={styles.siteNav} aria-label={t.nav.label}>
           <Link class={styles.navLink} href="/">
             {t.nav.home}
           </Link>
           <Link class={styles.navLink} href="/cv">
             {t.nav.cv}
-          </Link>
-          <Link class={styles.navLink} href="/projects">
-            {t.nav.projects}
           </Link>
         </nav>
       </header>
@@ -43,7 +59,6 @@ export function App() {
         <Switch>
           <Route path="/" component={HomePage} />
           <Route path="/cv" component={CvPage} />
-          <Route path="/projects" component={ProjectsPage} />
           <Route component={NotFoundPage} />
         </Switch>
       </main>
@@ -57,7 +72,10 @@ export function App() {
       {windowOpen && (
         <FloatingWindow
           title={t.app.eyebrow}
-          onClose={() => setWindowOpen(false)}
+          onClose={() => {
+            setWindowOpen(false);
+            opener.current?.focus();
+          }}
         >
           <p>{t.app.footer}</p>
         </FloatingWindow>

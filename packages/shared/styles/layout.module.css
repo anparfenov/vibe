@@ -1,0 +1,165 @@
+.siteShell {
+  width: min(960px, 92vw);
+  margin: 3rem auto;
+  background: color-mix(in srgb, var(--card-bg) 88%, var(--mix-white) 12%);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 40px var(--shadow-soft);
+  overflow: hidden;
+}
+
+.siteHeader,
+.siteFooter {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.siteFooter {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.headerTop > button {
+  flex-shrink: 0;
+}
+
+.languages {
+  margin: 0 0 0 auto;
+  padding: 0.125rem;
+  display: flex;
+  background: var(--pill-bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.languages button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-pill);
+  min-height: 2rem;
+  min-width: 3.25rem;
+  cursor: pointer;
+}
+
+.languages button:hover {
+  background: var(--highlight-soft);
+}
+
+.languages button[aria-pressed="true"] {
+  background: var(--highlight);
+  color: var(--mix-white);
+}
+
+.languages button:focus-visible {
+  outline: 2px solid var(--text-strong);
+  outline-offset: 2px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.siteNav {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--text-strong);
+  background: var(--highlight-soft);
+  border: 1px solid transparent;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease;
+}
+
+.navLink:hover {
+  transform: translateY(-1px);
+  border-color: var(--highlight);
+}
+
+.siteMain {
+  padding: 1.75rem 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .siteShell {
+    margin: 1rem auto;
+    width: 94vw;
+  }
+
+  .siteHeader,
+  .siteMain,
+  .siteFooter {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.09em;
+  }
+
+  .siteNav {
+    gap: 0.4rem;
+  }
+
+  .navLink {
+    padding-inline: 0.6rem;
+    font-size: 0.92rem;
+  }
+}
+
+@media print {
+  body:has(.siteShell) {
+    display: block;
+    background: white;
+    min-height: auto;
+  }
+
+  :global(#app):has(.siteShell) {
+    min-height: auto;
+  }
+
+  .siteShell {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+    background: white;
+  }
+
+  .siteHeader,
+  .siteFooter,
+  :global([role="dialog"]) {
+    display: none;
+  }
+
+  .siteMain {
+    padding: 0;
+  }
+}

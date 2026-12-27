@@ -1,6 +1,6 @@
+import styles from "../../../../shared/styles/page.module.css";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { useTranslations } from "../../i18n/i18n";
-import styles from "./HomePage.module.css";
 
 export function HomePage() {
   const t = useTranslations();

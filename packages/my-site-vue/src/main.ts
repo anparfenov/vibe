@@ -1,7 +1,7 @@
 import { registerSW } from "virtual:pwa-register";
 import { createApp } from "vue";
 import App from "./App.vue";
-import { defaultTranslations, translationsKey } from "./i18n/i18n";
+import { createI18n, translationsKey } from "./i18n/i18n";
 import { router } from "./router";
 import "../../shared/styles/colors.css";
 import "../../shared/styles/index.css";
@@ -13,7 +13,7 @@ if (shouldRegisterServiceWorker) {
 }
 
 const app = createApp(App);
-app.provide(translationsKey, defaultTranslations);
+app.provide(translationsKey, createI18n());
 
 app.use(router);
 app.mount("#app");
