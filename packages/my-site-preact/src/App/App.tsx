@@ -1,6 +1,7 @@
 import { useRef, useState } from "preact/hooks";
-import { Link, Route, Switch } from "wouter-preact";
+import { Link, Route, Switch, useLocation } from "wouter-preact";
 import { languages } from "../../../shared/locales/language";
+import ui from "../../../shared/styles/components.module.css";
 import styles from "../../../shared/styles/layout.module.css";
 import { FloatingWindow } from "../components/FloatingWindow/FloatingWindow";
 import { useI18n } from "../i18n/i18n";
@@ -11,14 +12,33 @@ import controls from "./App.module.css";
 
 export function App() {
   const { t, language, setLanguage } = useI18n();
+  const [location] = useLocation();
   const [windowOpen, setWindowOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
+  const isHome = location === "/";
 
   return (
     <div class={styles.siteShell}>
       <header class={styles.siteHeader}>
-        <div class={styles.headerTop}>
-          <p class={styles.eyebrow}>{t.app.eyebrow}</p>
+        {!isHome && (
+          <nav class={styles.siteNav} aria-label={t.nav.label}>
+            <Link
+              class={ui.linkPrimary}
+              href="/"
+              aria-current={location === "/" ? "page" : undefined}
+            >
+              {t.nav.home}
+            </Link>
+            <Link
+              class={ui.linkPrimary}
+              href="/cv"
+              aria-current={location === "/cv" ? "page" : undefined}
+            >
+              {t.nav.cv}
+            </Link>
+          </nav>
+        )}
+        <div class={styles.headerControls}>
           <fieldset class={styles.languages} aria-label={t.app.language}>
             {languages.map(({ code, label, name }) => (
               <button
@@ -45,14 +65,6 @@ export function App() {
             ↗
           </button>
         </div>
-        <nav class={styles.siteNav} aria-label={t.nav.label}>
-          <Link class={styles.navLink} href="/">
-            {t.nav.home}
-          </Link>
-          <Link class={styles.navLink} href="/cv">
-            {t.nav.cv}
-          </Link>
-        </nav>
       </header>
 
       <main class={styles.siteMain}>
@@ -64,8 +76,9 @@ export function App() {
       </main>
 
       <footer class={styles.siteFooter}>
-        <p>
-          © {new Date().getFullYear()} {t.app.footer}
+        <p>{t.app.footer}</p>
+        <p class={styles.footerCopy}>
+          © {new Date().getFullYear()} {t.cvPage.name}
         </p>
       </footer>
 

@@ -11,8 +11,8 @@ export function sitePWA() {
       name: "Andrey Parfenov",
       short_name: "Andrey",
       description: "Andrey Parfenov’s CV, work experience and skills.",
-      theme_color: "#176e66",
-      background_color: "#f5f1ea",
+      theme_color: "#ffffff",
+      background_color: "#ffffff",
       display: "standalone",
       start_url: "/",
       icons: [

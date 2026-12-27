@@ -1,23 +1,26 @@
 .windowBtn {
   appearance: none;
-  border: 1px solid var(--line);
-  background: var(--highlight-soft);
-  color: var(--text-strong);
+  border: 1px solid var(--color-text);
+  background: var(--color-main);
+  color: var(--color-text);
   cursor: pointer;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  font-size: 1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition:
-    transform 120ms ease,
-    border-color 120ms ease;
+    background-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .windowBtn:hover {
-  transform: translateY(-1px);
-  border-color: var(--highlight);
+  background: var(--color-text);
+  color: var(--color-text-inv);
 }

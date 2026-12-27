@@ -1,28 +1,100 @@
-.panel {
-  padding: 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface-overlay);
-}
-
-.stack {
+.hero {
+  flex: 1;
   display: grid;
-  gap: 1rem;
+  grid-template-areas:
+    "meta"
+    "navlist";
+  align-content: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px 0;
 }
 
-.pillList {
+.heroMeta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 520px;
+}
+
+.heroDescription {
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.55;
+}
+
+.findHere {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.findHereHeading {
+  font-size: var(--text-sm);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chipList {
   list-style: none;
   padding: 0;
-  margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
-.listElement {
-  background: var(--pill-bg);
-  color: var(--text-pill);
-  border-radius: 999px;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.9rem;
+.heroNavArea {
+  grid-area: navlist;
+  align-self: start;
+}
+
+.heroNavList {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.notFound {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+.notFoundBody {
+  max-width: 52ch;
+  font-size: var(--text-base);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: minmax(0, 520px) auto;
+    grid-template-areas: "meta navlist";
+    align-items: center;
+    gap: 56px;
+  }
+
+  .heroMeta {
+    justify-self: end;
+    align-self: center;
+  }
+
+  .heroNavArea {
+    justify-self: start;
+    align-self: center;
+  }
+
+  .heroNavList {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
 }

@@ -1,0 +1,184 @@
+.textWithBack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.textWithBackBg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  border-radius: 0.2rem;
+  z-index: 0;
+  transition: transform 0.2s ease-in-out;
+}
+
+.textWithBack:hover .textWithBackBg {
+  transform: scale(1.06);
+}
+
+.textWithBackText {
+  position: relative;
+  z-index: 1;
+  padding: 0.28rem 0.45rem 0.2rem;
+}
+
+.linkPrimary {
+  position: relative;
+  display: inline-block;
+  color: var(--color-back-link-text);
+  background: linear-gradient(
+      0deg,
+      var(--color-back-link-background) 50%,
+      transparent 0
+    )
+    0 0;
+  background-size: 100% 200%;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  white-space: nowrap;
+  transition:
+    color 0.16s linear,
+    background-position 0.26s ease;
+}
+
+.linkPrimary:visited {
+  color: var(--color-back-link-text);
+}
+
+.linkPrimary:hover,
+.linkPrimary[aria-current="page"] {
+  background-position: 0 100%;
+  color: var(--color-back-link-hover);
+}
+
+.linkBig {
+  --shadow-offset: 10px;
+
+  display: inline-block;
+  color: var(--color-back-link-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xxl);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition:
+    box-shadow 0.2s ease,
+    color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.linkBig:visited {
+  color: var(--color-back-link-text);
+}
+
+.linkBig:hover,
+.linkBig:focus-visible {
+  color: var(--color-extra);
+  box-shadow:
+    var(--shadow-offset) calc(0px - var(--shadow-offset)) var(--color-gray-500),
+    calc(0px - var(--shadow-offset)) var(--shadow-offset) var(--color-gray-700);
+}
+
+.linkBig[aria-current="page"] {
+  background: var(--color-text);
+  color: var(--color-text-inv);
+  box-shadow: none;
+}
+
+.linkBig[aria-current="page"]:hover,
+.linkBig[aria-current="page"]:focus-visible {
+  color: var(--color-text-inv);
+  box-shadow: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: var(--color-tertiary);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.chip[data-tone="php"] {
+  background-color: #8892bf;
+  color: #ffffff;
+}
+
+.chip[data-tone="js"] {
+  background-color: #f7df1e;
+  color: #000000;
+}
+
+.chip[data-tone="ts"] {
+  background-color: #3178c6;
+  color: #ffffff;
+}
+
+.chip[data-tone="go"] {
+  background-color: #00add8;
+  color: #000000;
+}
+
+.chip[data-tone="html"] {
+  background-color: #dd4a24;
+  color: #ffffff;
+}
+
+.chip[data-tone="css"] {
+  background-color: #196fb4;
+  color: #ffffff;
+}
+
+.chip[data-tone="cpp"] {
+  background-color: #00599c;
+  color: #ffffff;
+}
+
+.chip[data-tone="sql"] {
+  background-color: #336791;
+  color: #ffffff;
+}
+
+.chip[data-tone="vue"] {
+  background-color: #41b883;
+  color: #ffffff;
+}
+
+.chip[data-tone="svelte"] {
+  background-color: #f73c00;
+  color: #ffffff;
+}
+
+.chip[data-tone="react"] {
+  background-color: #61dafb;
+  color: #000000;
+}
+
+.box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--color-text);
+  background: var(--color-main);
+}
+
+@media print {
+  .textWithBackBg,
+  .chip {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .chip {
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+}
