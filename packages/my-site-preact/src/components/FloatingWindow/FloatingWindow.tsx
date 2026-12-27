@@ -79,7 +79,7 @@ export function FloatingWindow({
     }
   }
 
-  function onChangeSizeEnd(e: MouseEvent) {
+  function onChangeSizeEnd() {
     if (callbackRef.current) {
       window.removeEventListener("mousemove", callbackRef.current);
       callbackRef.current = null;
